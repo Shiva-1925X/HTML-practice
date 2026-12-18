@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <h1 id ="head1">This is heading 1</h1>
+    <p class ="p1">Para 1</p>
+    <p class ="p1">Para 2</p>
+    <p class ="p1">Para 3</p>
+    <input type="button" name="btn1" id ="btn1" value="Submit">
+
+    <!--<div style="width: 150px; height: 150px; background-color:seagreen;" id="div1">Div Section</div> -->
+
+
+    <form action="" id="myform">
+        <input type="text" name="fname" id="fname">
+        <input type="submit" name="btn1" id="btn1">
+    </form>
+     <p id="msg"></p>
+
+    <script>
+
+         let myform = document.getElementById("myform");
+
+        myform.addEventListener("submit",(e)=>{
+            let fname = document.getElementById("fname").value;
+            let msg = document.getElementById("msg");
+            if(fname==""){
+                e.preventDefault();
+                msg.textContent="Please Enter name";
+                msg.style.color="red";
+            }
+            else{
+                alert("Thank you for submitting");
+            }
+        })
+
+
+        //    let fname = document.getElementById("fname");
+    //    fname.addEventListener("input",(event)=>{
+    //     fname.style.backgroundColor="pink";
+    //     document.getElementById("msg").textContent=event.target.value;
+    //     alert("Key pressed")
+    //    })
+
+        let d1 = document.getElementById("div1");
+
+        d1.addEventListener("click", ()=>{
+            d1.style.backgroundColor="red";
+        })
+        // click, dblclick, mouseover, mouseout 
+
+        let button1 = document.getElementById("btn1");
+        button1.onclick = function(){
+           // alert("Welcome to my page");
+            let h1 = document.getElementById("head1");
+            h1.innerHTML = "<i>Hello welcome to the dashboard</i>";
+            h1.style.color = "beige";
+            h1.style.background = "brown";
+        }
+
+
+
+        let heading1 = document.getElementById("head1");
+        console.log(heading1.textContent);
+
+        let para = document.getElementsByClassName("p1");
+        console.log(para.length);
+
+        let paras = document.getElementsByTagName("p");
+        console.log(paras.length);
+
+        let a = document.querySelector(".p1");
+        console.log(a.textContent);
+
+        let b = document.querySelectorAll(".p1");
+        console.log(b[0].textContent);
+        console.log(b[1].textContent);
+        console.log(b[2].textContent);
+
+
+        function calculate(a,b){
+            return a+b;
+        }
+
+        function highorder(callback){
+            console.log(callback(2,3));
+        }
+
+        highorder(calculate);
+    </script>
+</body>
+</html>
+<!-- Introduction to DOM
+ DOM stands for Document object model
+ 1. getElementById() 
+ 2. querySelector()
+ 3. querySelectorAll()
+ 4. getElementsByClassName()
+ 5. getElementsByTagName()
+-->

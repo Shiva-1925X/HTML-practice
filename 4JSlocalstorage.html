@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="">
+        <input type="text" name="fname" id="fname">
+        <br>
+        <input type="button" name="btn1" id="btn1" value="Save">
+        <input type="button" name="btn2" id="btn2" value="Show">
+    </form>
+    <p id="result"></p>
+    <script>
+        let btn1= document.getElementById("btn1");
+        btn1.addEventListener("click", ()=>{
+            let fname = document.getElementById("fname").value;
+            localStorage.setItem("stuname", fname);
+            alert("Data saved succesfully");
+        })
+
+        let btn2=document.getElementById("btn2");
+        btn2.addEventListener("click", ()=>{
+            let myval= localStorage.getItem("stuname");
+            document.getElementById("result").textContent=myval;
+        })
+        // localStorage saves data in browser 
+        // session storage saves data till we are active on the webpage 
+    </script>
+</body>
+</html>

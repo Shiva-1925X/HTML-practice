@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Us</title>
+    <style>
+        body {
+    font-family: Arial, sans-serif;
+    background-color: #444;
+    margin: 0;
+    padding: 40px;
+}
+
+.container {
+    background-color: white;
+    width: 650px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 5px;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+}
+
+p {
+    text-align: center;
+    color: #555;
+}
+
+.form1 {
+    margin: 15px 0;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+
+textarea {
+    height: 100px;
+}
+
+.checkbox {
+    margin: 15px 0;
+}
+
+.checkbox input {
+    width: auto;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #555;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #333;
+}
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Contact Us</h1>
+    <p>Please take a moment to get in touch, we will get back to you shortly.</p>
+
+    <form onsubmit="sendMessage(event)">
+
+        <div class="form1">
+            <label>Your Name</label>
+            <input type="text" required>
+        </div>
+
+        <div class="form1">
+            <label>Email Address</label>
+            <input type="email" required>
+        </div>
+
+        <div class="form1">
+            <label>Phone Number</label>
+            <input type="number" required>
+        </div>
+
+        <div class="form1">
+            <label>How can we help you?</label>
+            <select required>
+                <option value="">Choose one</option>
+                <option>General Inquiry</option>
+                <option>Support</option>
+                <option>Feedback</option>
+            </select>
+        </div>
+
+        <div class="form1">
+            <label>Message</label>
+            <textarea required></textarea>
+        </div>
+
+        <div class="checkbox">
+            <input type="checkbox">
+            Join our mailing list?
+        </div>
+
+        <button onclick="alert('Your message has been sent successfully')">Send Message</button>
+    </form>
+</div>
+</body>
+</html>

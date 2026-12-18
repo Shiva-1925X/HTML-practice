@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="">
+        <input type="button" name="btn1" id="btn1" value="get data">
+
+    </form>
+    <p id="result"></p>
+
+    <form action="">
+         <input type="button" name="btn2" id="btn2" value="get location">
+    </form>
+
+    <script>
+        btn2.addEventListener("click", ()=>{
+            if(navigator.geolocation){
+                navigator.geolocation.getCurrentPosition(myposition);
+            }
+            else{
+                document.getElementById("result").textContent=
+                "Geolocation is not supporetd by the browser"
+            }
+        })
+        function myposition(position){
+            document.getElementById("result").textContent=
+            position.coords.longitude + " " + position.coords.latitude;
+        }
+
+        let btn1 = document.getElementById("btn1");
+        btn1.addEventListener("click", ()=>{
+            fetch("https://jsonplaceholder.typicode.com/todos/3")
+            .then(response=>response.json())
+            .then(data=>{
+                document.getElementById("result").textContent=
+                data.id + " " + data.title;
+            })
+            .catch(err=>{
+                document.getElementById("result").textContent=err;
+            })
+        })
+    </script>
+<!-- source is used with breakpoints 
+ lazy loading- WRITTEN AS [loading="lazy"] -->
+ <svg>
+     <circle r="50" fill="red" cx="150" cy="100"></circle>
+     <rect height="200" width="200" fill="skyblue" x="400" y="100"></rect>
+ </svg>
+</body>
+</html>
